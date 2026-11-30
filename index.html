@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lothy — Game Dev Portfolio</title>
+  <meta name="description" content="Game developer portfolio with an anime / sakuga flavour.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo sk-btn" href="#top">LOTHY</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="speedlines" aria-hidden="true"></div>
+      <span class="sfx sfx-1" aria-hidden="true">ドン!</span>
+      <span class="sfx sfx-2" aria-hidden="true">ZUBAA!</span>
+      <div class="hero-inner">
+        <p class="tag">Game Developer ✦ Gameplay &amp; Tools</p>
+        <h1 class="title"><span>I build</span> <em>games</em><br><span>that hit</span> <em>hard.</em></h1>
+        <p class="lead">Gameplay programmer crafting snappy, juicy, over-the-top interactions. Click anywhere — it hits back.</p>
+        <div class="cta">
+          <a class="sk-btn primary" href="#work">See my work</a>
+          <a class="sk-btn" href="#contact">Say hi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="panel reveal">
+      <h2 class="heading"><span>01</span> About</h2>
+      <div class="about-grid">
+        <div class="portrait sk-card" aria-hidden="true">
+          <div class="portrait-art">(• ᴗ •)</div>
+          <small>Replace with your art</small>
+        </div>
+        <div class="about-text">
+          <p>Hey! I'm a game developer who loves the moment a button press feels <b>perfect</b> — squash, stretch, screen shake, a little smoke. That's the sakuga spirit.</p>
+          <p>I work across gameplay systems, tooling, and polish, shipping prototypes fast and iterating until they feel right.</p>
+          <ul class="stats">
+            <li><b>5+</b> prototypes</li>
+            <li><b>3</b> game jams</li>
+            <li><b>∞</b> juice</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="panel">
+      <h2 class="heading reveal"><span>02</span> Work</h2>
+      <div class="grid">
+        <article class="card sk-card reveal" style="--c: var(--sk-pink)">
+          <div class="thumb"><span>ACTION</span></div>
+          <h3>Project One</h3>
+          <p>A fast-paced action prototype with hit-stop, combo chains and dynamic camera.</p>
+          <div class="chips"><i>Unity</i><i>C#</i></div>
+          <a class="sk-btn small" href="#">Play →</a>
+        </article>
+        <article class="card sk-card reveal" style="--c: var(--sk-cyan)">
+          <div class="thumb"><span>PUZZLE</span></div>
+          <h3>Project Two</h3>
+          <p>Gravity-bending puzzle game built for a 48-hour jam.</p>
+          <div class="chips"><i>Godot</i><i>GDScript</i></div>
+          <a class="sk-btn small" href="#">Play →</a>
+        </article>
+        <article class="card sk-card reveal" style="--c: var(--sk-yellow)">
+          <div class="thumb"><span>TOOLS</span></div>
+          <h3>Project Three</h3>
+          <p>Editor tooling that cut level-authoring time in half.</p>
+          <div class="chips"><i>Unity</i><i>Editor</i></div>
+          <a class="sk-btn small" href="#">View →</a>
+        </article>
+        <article class="card sk-card reveal" style="--c: var(--sk-violet)">
+          <div class="thumb"><span>ROBLOX</span></div>
+          <h3>Project Four</h3>
+          <p>Multiplayer experience with data persistence and live events.</p>
+          <div class="chips"><i>Luau</i><i>Roblox</i></div>
+          <a class="sk-btn small" href="#">View →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="panel reveal">
+      <h2 class="heading"><span>03</span> Skills</h2>
+      <div class="skills">
+        <span class="sk-btn chip">Unity</span>
+        <span class="sk-btn chip">C#</span>
+        <span class="sk-btn chip">Godot</span>
+        <span class="sk-btn chip">Luau</span>
+        <span class="sk-btn chip">Gameplay</span>
+        <span class="sk-btn chip">Tools</span>
+        <span class="sk-btn chip">VFX</span>
+        <span class="sk-btn chip">Git</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="panel contact reveal">
+      <h2 class="heading"><span>04</span> Contact</h2>
+      <p class="lead">Got a project? Let's make something that goes <em>BOOM</em>.</p>
+      <a class="sk-btn primary big" href="https://github.com/Lothy-Rivrs" target="_blank" rel="noopener">GitHub</a>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Lothy · made with ink &amp; springs</footer>
+  <script src="script.js"></script>
+</body>
+</html>
