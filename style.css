@@ -134,6 +134,27 @@ a { color: inherit; text-decoration: none; }
 .chips i { font-style: normal; font-size: .75rem; font-weight: 900; border: 2px solid #000; border-radius: 99px; padding: .1em .8em; background: var(--c); }
 .card .sk-btn { align-self: flex-start; }
 
+/* Resume sections */
+.sub { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 1.3rem; margin: -.4em 0 1em; color: var(--sk-yellow); text-shadow: 2px 2px 0 #000; }
+.skills + .sub, .job .sub, h3.sub { margin-top: 1.6em; }
+.meta { font-size: .8rem !important; font-weight: 900; color: #5a4fb0; flex: 0 !important; }
+.grid.small { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid.small .card p { font-size: .9rem; }
+.jobs, .stack { display: grid; gap: 24px; }
+.job { padding: 20px; }
+.job h3 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 1.2rem; }
+.job p { margin-top: .4em; }
+.job ul { margin: .6em 0 0 1.2em; }
+.job li { margin-bottom: .3em; }
+.job .sub { color: var(--sk-pink); text-shadow: none; font-size: 1.1rem; margin-top: 1.4em; }
+.job .skills { margin-top: .6em; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.trophies { margin: .8em 0 0 1.2em; }
+.trophies li { margin-bottom: .6em; }
+.skills.soft .chip { font-size: .9rem; }
+.contact .where { margin-bottom: 20px; opacity: .85; }
+.cta.center { justify-content: center; }
+
 /* Skills / Contact */
 .skills { display: flex; gap: 14px; flex-wrap: wrap; }
 .skills .chip:nth-child(4n+1) { background: var(--sk-pink); }
@@ -151,9 +172,9 @@ footer { text-align: center; padding: 32px; opacity: .6; font-size: .9rem; borde
 .card.reveal.in:hover { transform: translateY(-8px) scale(1.04, .98) rotate(1deg); }
 
 @media (max-width: 720px) {
-  .about-grid { grid-template-columns: 1fr; }
+  .about-grid, .two-col { grid-template-columns: 1fr; }
   .portrait { max-width: 240px; margin: 0 auto; }
-  .nav nav a:nth-child(n+3) { display: none; }
+  .nav nav a:nth-child(n+4) { display: none; }
   .sfx-2 { display: none; }
 }
 
