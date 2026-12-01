@@ -14,6 +14,7 @@ module.exports = async (req, res) => {
     const b = await readBody(req);
     const own = String(req.headers.host || '').toLowerCase().replace(/^www\./, '');
     const { source, host, ref } = classify(String(b.ref || '').slice(0, 500), b.src, own);
+    if (/(^|\.)vercel\.com$/.test(host)) return res.status(204).end(); // your own dashboard clicks are not visits
     const path = String(b.path || '/').slice(0, 80).replace(/[^\w\-./]/g, '') || '/';
     const device = /mobi|android|iphone|ipad/i.test(ua) ? 'mobile' : 'desktop';
     const rec = { t: new Date().toISOString(), source, host, ref, path, device };

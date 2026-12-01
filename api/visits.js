@@ -7,7 +7,8 @@ module.exports = async (req, res) => {
   if (!isAuthed(req)) return res.status(401).json({ error: 'locked' });
   try {
     const [rows, total] = await Promise.all([redis(['LRANGE', 'visits', 0, 999]), redis(['LLEN', 'visits'])]);
-    const visits = rows.map((r) => { try { return JSON.parse(r); } catch { return null; } }).filter(Boolean);
+    const visits = rows.map((r) => { try { return JSON.parse(r); } catch { return null; } }).filter(Boolean)
+      .filter((v) => !/(^|\.)vercel\.com$/.test(v.host || '')); // also hide ones logged before the filter existed
     return res.status(200).json({ total, visits });
   } catch (e) {
     return res.status(500).json({ error: String(e.message || e) });
