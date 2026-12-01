@@ -15,10 +15,11 @@
   } catch (_) { /* analytics must never break the page */ }
 
   // Scroll progress bar
-  const bar = document.querySelector('.progress i');
+  const scrollBar = document.querySelector('.progress sakuga-progress');
   const onScroll = () => {
+    if (!scrollBar || typeof scrollBar.set !== 'function') return;
     const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+    scrollBar.set(h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0);
   };
   addEventListener('scroll', onScroll, { passive: true });
 
