@@ -1,0 +1,7 @@
+.env
+.env.local
+.env.development.*
+.vercel
+node_modules
+
+.vercel

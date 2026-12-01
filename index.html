@@ -10,8 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="intro-lock">
+  <noscript><style>#intro{display:none}body.intro-lock{overflow:auto}</style></noscript>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <!-- INTRO LOADER -->
+  <div id="intro" role="dialog" aria-label="Loading portfolio">
+    <div class="rays" aria-hidden="true"></div>
+    <span class="sfx-big" aria-hidden="true">ドドド</span>
+    <div class="load-card">
+      <p class="chapter">Prologue</p>
+      <h2>Nguyen Gia Huy<br><em>“LOTHY”</em></h2>
+      <p class="bubble">Software &amp; Game Developer from Da Nang, Vietnam!</p>
+      <div class="bar-wrap">
+        <sakuga-progress label="Loading portfolio" done-label="Ready ✓"></sakuga-progress>
+      </div>
+    </div>
+    <button class="skip" type="button">SKIP ▶▶</button>
+  </div>
 
   <header class="nav">
     <a class="logo sk-btn" href="#top">LOTHY</a>
@@ -30,16 +47,24 @@
       <div class="speedlines" aria-hidden="true"></div>
       <span class="sfx sfx-1" aria-hidden="true">ドン!</span>
       <span class="sfx sfx-2" aria-hidden="true">ZUBAA!</span>
+      <span class="vert" aria-hidden="true">開発者・ロシィ</span>
       <div class="hero-inner">
         <p class="tag">Software Developer ✦ Games &amp; AI</p>
         <h1 class="title"><span>I build</span> <em>games</em><br><span>that hit</span> <em>hard.</em></h1>
-        <p class="lead">Nguyen Gia Huy (Lothy) — 2+ years building fullstack systems, with a passion for AI, game development and algorithmic design. Click anywhere — it hits back.</p>
+        <p class="lead bubble">Nguyen Gia Huy (Lothy) — 2+ years building fullstack systems, with a passion for AI, game development and algorithmic design. Click anywhere — it hits back!</p>
         <div class="cta">
           <a class="sk-btn primary" href="#work">See my work</a>
           <a class="sk-btn" href="#contact">Say hi</a>
         </div>
       </div>
     </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>UNITY ✦ C# ✦ PYTHON ✦ AI ✦ AWS ✦ NEXTJS ✦ FASTAPI ✦ GAME DEV ✦ ALGORITHMS ✦ </span>
+        <span>UNITY ✦ C# ✦ PYTHON ✦ AI ✦ AWS ✦ NEXTJS ✦ FASTAPI ✦ GAME DEV ✦ ALGORITHMS ✦ </span>
+      </div>
+    </div>
 
     <!-- ABOUT -->
     <section id="about" class="panel reveal">
@@ -256,8 +281,24 @@
       <h2 class="heading"><span>06</span> Contact</h2>
       <p class="lead">Got a project? Let's make something that goes <em>BOOM</em>.</p>
       <p class="where">📍 Da Nang City, Việt Nam</p>
+      <form class="mail sk-card" id="mailForm" autocomplete="on">
+        <label>Your name
+          <input name="name" type="text" required maxlength="80" placeholder="Luffy D. Monkey">
+        </label>
+        <label>Your email
+          <input name="email" type="email" required maxlength="120" placeholder="you@example.com">
+        </label>
+        <label>Subject
+          <input name="subject" type="text" maxlength="120" placeholder="Let's make a game!">
+        </label>
+        <label>Message
+          <textarea name="message" required rows="5" maxlength="2000" placeholder="Tell me about your project…"></textarea>
+        </label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button class="sk-btn primary big" type="submit">SEND MAIL ✉</button>
+        <p class="mail-note" id="mailNote" role="status">Your message goes straight to my inbox.</p>
+      </form>
       <div class="cta center">
-        <a class="sk-btn primary big" href="mailto:thestudyhuy@gmail.com">Email</a>
         <a class="sk-btn big" href="https://github.com/Lothy-game-dev" target="_blank" rel="noopener">GitHub</a>
         <a class="sk-btn big" href="https://www.linkedin.com/in/huy-nguyen-gia-587a2a294" target="_blank" rel="noopener">LinkedIn</a>
         <a class="sk-btn big" href="Nguyen%20Gia%20Huy_Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -265,7 +306,8 @@
     </section>
   </main>
 
-  <footer>© <span id="year"></span> Nguyen Gia Huy (Lothy) · made with ink &amp; springs</footer>
+  <footer>© <span id="year"></span> Nguyen Gia Huy (Lothy) · made with ink &amp; springs · anonymous visit stats: referrer &amp; time only</footer>
+  <script src="vendor/sakuga-progress.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

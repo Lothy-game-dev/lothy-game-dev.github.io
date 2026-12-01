@@ -2,6 +2,107 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // Anonymous visit stat: only the referrer (or ?ref= tag), landing path and time are sent. No IP or cookies stored.
+  try {
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !sessionStorage.getItem('visit-sent')) {
+      sessionStorage.setItem('visit-sent', '1');
+      const q = new URLSearchParams(location.search);
+      const payload = JSON.stringify({ ref: document.referrer, src: q.get('ref') || q.get('utm_source') || '', path: location.pathname });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/visit', new Blob([payload], { type: 'application/json' })))) {
+        fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(() => {});
+      }
+    }
+  } catch (_) { /* analytics must never break the page */ }
+
+  // Scroll progress bar
+  const bar = document.querySelector('.progress i');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // Intro loader: a real <sakuga-progress> filled by actual readiness (fonts + window load), with a minimum show time
+  const intro = document.getElementById('intro');
+  const prog = intro.querySelector('sakuga-progress');
+  let entering = false;
+
+  function enter() {
+    if (entering) return;
+    entering = true;
+    intro.classList.add('leaving');
+    if (!reduce && window.__burst) window.__burst(innerWidth / 2, innerHeight / 2);
+    setTimeout(() => {
+      intro.remove();
+      document.body.classList.remove('intro-lock');
+      scrollTo(0, 0);
+      onScroll();
+    }, reduce ? 0 : 900);
+  }
+
+  intro.querySelector('.skip').addEventListener('click', enter);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter') enter(); });
+  setTimeout(enter, 15000); // safety net: never trap the visitor
+
+  if (customElements.get('sakuga-progress') && typeof prog.set === 'function') {
+    const MIN = reduce ? 400 : 2600, t0 = performance.now();
+    let ready = false;
+    Promise.all([
+      document.fonts ? document.fonts.ready : null,
+      document.readyState === 'complete' ? null : new Promise(r => addEventListener('load', r, { once: true })),
+    ]).then(() => { ready = true; });
+    const timer = setInterval(() => {
+      const e = performance.now() - t0;
+      const v = ready && e >= MIN ? 1 : Math.min(0.9, (e / MIN) * 0.9);
+      prog.set(v);
+      if (v === 1) clearInterval(timer);
+    }, 80);
+    // let the ドン! burst and the check land before the page opens
+    prog.addEventListener('sakuga:done', () => setTimeout(enter, reduce ? 0 : 1400), { once: true });
+  } else {
+    setTimeout(enter, 1500); // component failed to load
+  }
+
+  // Contact form: sent through FormSubmit to the owner's own inbox, with a mailto fallback
+  const MAIL_TO = 'thestudyhuy@gmail.com';
+  const mailForm = document.getElementById('mailForm');
+  if (mailForm) {
+    const note = document.getElementById('mailNote');
+    const btn = mailForm.querySelector('button');
+    const say = (msg, ok) => { note.textContent = msg; note.classList.toggle('ok', !!ok); };
+    mailForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(mailForm);
+      if (f.get('_honey')) return; // bot trap
+      const name = String(f.get('name') || '').trim();
+      const email = String(f.get('email') || '').trim();
+      const subject = String(f.get('subject') || '').trim() || 'Portfolio message from ' + name;
+      const message = String(f.get('message') || '');
+      btn.disabled = true; say('Sending…');
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name, email, message, _replyto: email, _subject: subject, _template: 'table', _captcha: 'false' }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'send failed');
+        say('Sent! ドン! I will reply soon.', true);
+        mailForm.reset();
+        if (!reduce && window.__burst) {
+          const r = btn.getBoundingClientRect();
+          window.__burst(r.left + r.width / 2, r.top + r.height / 2);
+        }
+      } catch (err) {
+        const body = message + '\r\n\r\n— ' + name + ' (' + email + ')';
+        say('Could not send directly, opening your mail app instead…');
+        location.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
   // Scroll reveal
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -91,6 +192,7 @@
     requestAnimationFrame(draw);
   }
   draw();
+  window.__burst = burst;
 
   addEventListener('pointerdown', (e) => {
     burst(e.clientX, e.clientY);

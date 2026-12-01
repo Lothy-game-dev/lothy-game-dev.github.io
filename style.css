@@ -26,7 +26,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 
-#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 300; }
 
 /* ---------- Nav ---------- */
 .nav {
@@ -165,6 +165,102 @@ a { color: inherit; text-decoration: none; }
 .contact .lead { margin: 0 auto 28px; }
 .contact em { font-style: normal; color: var(--sk-yellow); font-family: Bangers, sans-serif; font-size: 1.5em; -webkit-text-stroke: 2px #000; paint-order: stroke fill; }
 footer { text-align: center; padding: 32px; opacity: .6; font-size: .9rem; border-top: 3px solid #000; }
+
+/* ================= MANGA UPGRADE ================= */
+body.intro-lock { overflow: hidden; }
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 6px; z-index: 60; background: #000; }
+.progress i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(45deg, var(--sk-pink) 0 8px, var(--sk-yellow) 8px 16px); }
+
+/* Chapter banner headings */
+.heading {
+  display: inline-block; background: #000; color: #fff; padding: .15em .6em .2em;
+  transform: skew(-6deg) rotate(-1deg); text-shadow: none; position: relative;
+  box-shadow: 6px 6px 0 var(--sk-pink);
+}
+.heading::before { content: "CHAPTER"; position: absolute; top: -.9em; left: .4em; font: .45em Bangers, sans-serif;
+  letter-spacing: .15em; background: var(--sk-yellow); color: #000; padding: 0 .6em; border: 2px solid #000; }
+.heading span { -webkit-text-stroke: 0; color: var(--sk-yellow); }
+.heading ~ .sub { margin-top: 1.2em; }
+
+/* Speech bubbles */
+.bubble {
+  position: relative; display: inline-block; background: #fff; color: #000; font-weight: 900;
+  padding: .8em 1.2em; border: 3px solid #000; border-radius: 28px 28px 28px 6px;
+  box-shadow: 5px 5px 0 #000; opacity: 1 !important;
+}
+.bubble::after { content: ""; position: absolute; left: 22px; bottom: -20px; width: 22px; height: 22px;
+  background: #fff; border-right: 3px solid #000; border-bottom: 3px solid #000; transform: skewX(35deg) rotate(0deg); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.hero .bubble { margin-bottom: 8px; }
+
+/* Vertical JP text */
+.vert { position: absolute; left: clamp(8px, 3vw, 40px); top: 14%; writing-mode: vertical-rl; z-index: 1;
+  font: 900 clamp(1.4rem, 3vw, 2.4rem) "Zen Maru Gothic", sans-serif; letter-spacing: .3em; color: var(--sk-pink);
+  -webkit-text-stroke: 1px #000; text-shadow: 3px 3px 0 #000; }
+
+/* Ticker band */
+.ticker { background: var(--sk-yellow); color: #000; border-block: 4px solid #000; overflow: hidden; transform: rotate(-1.2deg) scale(1.03); margin: 10px 0 30px; box-shadow: 0 6px 0 #000; }
+.ticker-track { display: flex; width: max-content; animation: tick 22s linear infinite; font: 1.8rem Bangers, sans-serif; letter-spacing: .12em; padding: .25em 0; }
+.ticker-track span { white-space: pre; padding-right: 1ch; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* Starburst stats */
+.stats { gap: 6px; filter: drop-shadow(4px 4px 0 #000); }
+.stats li { border: 0; box-shadow: none; border-radius: 0; text-align: center; min-width: 120px; padding: 1.6em 1.4em; display: grid; place-items: center;
+  clip-path: polygon(50% 0, 61% 14%, 79% 6%, 80% 25%, 98% 28%, 88% 44%, 100% 58%, 83% 66%, 88% 85%, 68% 83%, 59% 100%, 48% 86%, 31% 96%, 27% 77%, 8% 76%, 17% 59%, 0 46%, 16% 36%, 12% 17%, 31% 20%); }
+.stats li:nth-child(2) { background: var(--sk-cyan); }
+.stats li:nth-child(3) { background: var(--sk-pink); color: #fff; }
+.stats li:nth-child(4) { background: var(--sk-violet); color: #fff; }
+.stats li b { display: block; margin: 0; line-height: 1; }
+
+/* Card panels with screentone corner + number tag */
+.grid { counter-reset: panel; }
+.card { position: relative; overflow: hidden; counter-increment: panel; }
+.card::before { content: "#" counter(panel); position: absolute; top: 8px; right: 10px; z-index: 2; font: 1.2rem Bangers, sans-serif;
+  background: #000; color: var(--sk-yellow); padding: 0 .5em; transform: rotate(4deg); }
+.card::after { content: ""; position: absolute; right: 0; bottom: 0; width: 110px; height: 110px; pointer-events: none; opacity: .35;
+  background: radial-gradient(circle, #000 1.5px, transparent 2px) 0 0 / 7px 7px;
+  -webkit-mask: linear-gradient(135deg, transparent 50%, #000 50%); mask: linear-gradient(135deg, transparent 50%, #000 50%); }
+.card .thumb::after { content: ""; position: absolute; }
+.card .thumb { position: relative; }
+.card:nth-child(even) { rotate: .6deg; }
+.card:nth-child(odd) { rotate: -.5deg; }
+.job { position: relative; }
+.job::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(45deg, var(--sk-pink) 0 6px, #000 6px 12px); border-radius: 11px 0 0 11px; }
+.job { padding-left: 32px; }
+
+/* Panel gutter slashes between sections */
+.panel + .panel::before { content: ""; display: block; height: 14px; margin: -40px 0 40px; background: repeating-linear-gradient(-60deg, #000 0 10px, transparent 10px 22px); opacity: .55; }
+
+/* Contact mail form */
+.mail { max-width: 620px; margin: 0 auto 36px; padding: 24px 24px 20px; display: grid; gap: 16px; text-align: left; position: relative; transform: rotate(-.6deg); }
+.mail label { display: grid; gap: 6px; font: 1.1rem Bangers, sans-serif; letter-spacing: .1em; }
+.mail input, .mail textarea { font: 700 1rem "Zen Maru Gothic", sans-serif; color: var(--sk-ink); background: #fff; border: 3px solid #000; border-radius: 10px;
+  padding: .6em .8em; box-shadow: 3px 3px 0 #000; transition: transform .25s var(--sk-spring), box-shadow .2s, background .2s; resize: vertical; }
+.mail input:focus, .mail textarea:focus { outline: none; background: #fffbe0; transform: scale(1.02, .985) rotate(-.4deg); box-shadow: 6px 6px 0 var(--sk-pink); }
+.mail .sk-btn { justify-self: center; }
+.mail-note { font-size: .8rem; font-weight: 700; text-align: center; color: #5a4fb0; }
+.mail-note.ok { color: #0a7a52; }
+
+/* ================= INTRO LOADER ================= */
+#intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 2px 2px, rgba(0,0,0,.22) 2px, transparent 2.5px) 0 0 / 12px 12px, var(--sk-pink); }
+#intro .rays { position: absolute; inset: -50%; background: repeating-conic-gradient(from 0deg, rgba(0,0,0,.16) 0 3deg, transparent 3deg 9deg);
+  -webkit-mask: radial-gradient(circle, transparent 12%, #000 65%); mask: radial-gradient(circle, transparent 12%, #000 65%); animation: spin 60s linear infinite; }
+#intro::after { content: ""; position: absolute; inset: 18px; border: 5px solid #000; pointer-events: none; box-shadow: inset 0 0 0 5px var(--sk-yellow); }
+#intro .sfx-big { position: absolute; right: 6%; top: 8%; font: clamp(3.5rem, 14vw, 10rem)/1 Bangers, "Dela Gothic One", sans-serif; color: var(--sk-yellow);
+  -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 7px 7px 0 #000; transform: rotate(8deg); animation: shake 3s infinite; }
+.load-card { position: relative; z-index: 2; width: min(560px, 88vw); display: grid; gap: 18px; justify-items: start; }
+.load-card .chapter { font: 1.5rem Bangers, sans-serif; letter-spacing: .15em; background: #000; color: var(--sk-yellow); padding: .1em .8em; transform: skew(-8deg); }
+.load-card h2 { font: clamp(2.2rem, 7vw, 4.4rem)/1.08 "Dela Gothic One", sans-serif; font-weight: 400; color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 5px 5px 0 #000; }
+.load-card h2 em { font-style: normal; color: var(--sk-yellow); }
+.load-card .bubble { font-size: clamp(1rem, 2.2vw, 1.2rem); max-width: 34ch; }
+.bar-wrap { position: relative; isolation: isolate; justify-self: stretch; display: grid; place-items: center; padding: 6px 12px;
+  background: var(--sk-paper); border: 4px solid #000; border-radius: 18px; box-shadow: 6px 6px 0 #000; --sk-progress-width: min(400px, 70vw); }
+.skip { position: absolute; top: 32px; right: 32px; z-index: 5; font: 1.3rem Bangers, sans-serif; letter-spacing: .1em; cursor: pointer;
+  background: #000; color: #fff; border: 0; padding: .3em 1em; transform: skew(-8deg); transition: transform .3s var(--sk-spring), background .2s; }
+.skip:hover { background: var(--sk-pink); transform: skew(-8deg) scale(1.12); }
+#intro.leaving { animation: slashOut .9s cubic-bezier(.7, 0, .2, 1) forwards; pointer-events: none; }
+@keyframes slashOut { 0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } 100% { clip-path: polygon(0 0, 0 0, -30% 100%, 0 100%); } }
+@media (max-width: 720px) { .skip { top: 24px; right: 24px; } }
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(40px) scale(.96, 1.04); transition: opacity .4s, transform .7s var(--sk-spring); }
