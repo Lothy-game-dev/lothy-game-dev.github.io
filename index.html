@@ -42,9 +42,7 @@
       <a href="#contact">Contact</a>
     </nav>
   </header>
-  <div class="progress">
-    <sakuga-progress label="Page scroll progress" done-label="The end ✓"></sakuga-progress>
-  </div>
+  <div class="progress" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
   </div>
 
   <main id="top">
@@ -57,7 +55,7 @@
       <div class="hero-inner">
         <p class="tag">Software Developer ✦ Games &amp; AI</p>
         <h1 class="title"><span>I build</span> <em>games</em><br><span>that hit</span> <em>hard.</em></h1>
-        <p class="lead bubble">Nguyen Gia Huy (Lothy) — 2+ years building fullstack systems, with a passion for AI, game development and algorithmic design. Click anywhere — it hits back!</p>
+        <p class="lead bubble">Nguyen Gia Huy (Lothy) — 2+ years of experience, with a strong passion for AI systems, game development and algorithmic design. Click anywhere — it hits back!</p>
         <div class="cta">
           <a class="sk-btn primary" href="#work">See my work</a>
           <a class="sk-btn" href="#contact">Say hi</a>
@@ -67,8 +65,8 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>UNITY ✦ C# ✦ PYTHON ✦ AI ✦ AWS ✦ NEXTJS ✦ FASTAPI ✦ GAME DEV ✦ ALGORITHMS ✦ </span>
-        <span>UNITY ✦ C# ✦ PYTHON ✦ AI ✦ AWS ✦ NEXTJS ✦ FASTAPI ✦ GAME DEV ✦ ALGORITHMS ✦ </span>
+        <span>UNITY ✦ ROBLOX ✦ LUA ✦ C# ✦ PYTHON ✦ AI ✦ AWS ✦ NEXTJS ✦ GAME DEV ✦ ALGORITHMS ✦ </span>
+        <span>UNITY ✦ ROBLOX ✦ LUA ✦ C# ✦ PYTHON ✦ AI ✦ AWS ✦ NEXTJS ✦ GAME DEV ✦ ALGORITHMS ✦ </span>
       </div>
     </div>
 
@@ -81,8 +79,8 @@
           <small>Replace with your art</small>
         </div>
         <div class="about-text">
-          <p>Hey! I'm <b>Huy</b>, a software developer from Da Nang, Vietnam. By day I build fullstack web platforms and AWS data pipelines; by night I make games and AI companions that feel <b>alive</b> — squash, stretch, screen shake, a little smoke. That's the sakuga spirit.</p>
-          <p>I'm currently pursuing a Master of Software Engineering in AI (GPA 9.1) while building a pixel-art RPG in Unity.</p>
+          <p>Hey! I'm <b>Huy</b>, a software developer from Da Nang, Vietnam. I build gameplay systems for Roblox games at Rivrs, and I have shipped fullstack web platforms and AWS data pipelines. On my own time I make games and AI companions that feel <b>alive</b> — squash, stretch, screen shake, a little smoke. That's the sakuga spirit.</p>
+          <p>I'm currently pursuing a Master of Software Engineering in AI (GPA 9.1) while building games in Unity, like the pixel-art Rosvile Adventure.</p>
           <ul class="stats">
             <li><b>2+</b> years pro</li>
             <li><b>9</b> projects</li>
@@ -96,43 +94,52 @@
     <!-- WORK -->
     <section id="work" class="panel">
       <h2 class="heading reveal"><span>02</span> Work</h2>
-      <p class="sub reveal">Personal &amp; thesis projects</p>
-      <div class="grid">
-        <article class="card sk-card reveal" style="--c: var(--sk-pink)">
-          <div class="thumb"><span>ROGUELIKE</span></div>
-          <h3>Nebula Disorientation</h3>
-          <p class="meta">06/2023 – 12/2023 · Graduation thesis · scored 8.8/10 · team of 3</p>
-          <p>A 2D sci-fi mid-core roguelike shooter. I was a main developer: game algorithm design, game systems, UIs, gameplay, and training the machine-learning model.</p>
-          <div class="chips"><i>Unity</i><i>C#</i><i>SQLite</i><i>ML</i><i>Jira</i></div>
-        </article>
-        <article class="card sk-card reveal" style="--c: var(--sk-yellow)">
-          <div class="thumb"><span>RPG</span></div>
-          <h3>Rosvile Game</h3>
-          <p class="meta">07/2024 – Present · Solo</p>
-          <p>A 2D pixel-art RPG set in a medieval, magical world. Solo dev handling algorithms, mechanics, systems, UI, gameplay, story writing and 2D art.</p>
-          <div class="chips"><i>Unity</i><i>C#</i><i>SQLite</i></div>
-        </article>
-        <article class="card sk-card reveal" style="--c: var(--sk-violet)">
-          <div class="thumb"><span>AI</span></div>
+      <h3 class="sub reveal">Company projects</h3>
+      <div class="grid projects">
+        <a class="card sk-card pcard reveal" style="--c: var(--sk-yellow)" href="project.html#collect-a-keycap" aria-label="Collect a Keycap — click to see details">
+          <div class="thumb"><span>ROBLOX</span><img src="project-assets/portrait/collect-a-keycap/portrait.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="peek" aria-hidden="true"><b>CLICK FOR DETAILS ▶▶</b></div></div>
+          <h3>Collect a Keycap</h3>
+        </a>
+        <a class="card sk-card pcard reveal" style="--c: var(--sk-violet)" href="project.html#parkour-hunter" aria-label="Parkour Hunter — click to see details">
+          <div class="thumb"><span>ACTION RPG</span><img src="project-assets/portrait/parkour-hunter/portrait.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="peek" aria-hidden="true"><b>CLICK FOR DETAILS ▶▶</b></div></div>
+          <h3>Parkour Hunter</h3>
+        </a>
+        <a class="card sk-card pcard reveal" style="--c: var(--sk-cyan)" href="project.html#awaji-cdp" aria-label="Awaji CDP — click to see details">
+          <div class="thumb"><span>DATA</span><img src="project-assets/portrait/awaji-cdp/portrait.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="peek" aria-hidden="true"><b>CLICK FOR DETAILS ▶▶</b></div></div>
+          <h3>Awaji CDP</h3>
+        </a>
+      </div>
+
+      <h3 class="sub reveal">Personal projects</h3>
+      <div class="grid projects">
+        <a class="card sk-card pcard reveal" style="--c: var(--sk-pink)" href="project.html#arcane-odyssey" aria-label="Arcane Odyssey — click to see details">
+          <div class="thumb"><span>ROGUELIKE</span><img src="project-assets/portrait/arcane-odyssey/portrait.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="peek" aria-hidden="true"><b>CLICK FOR DETAILS ▶▶</b></div></div>
+          <h3>Arcane Odyssey</h3>
+        </a>
+        <a class="card sk-card pcard reveal" style="--c: var(--sk-yellow)" href="project.html#rosvile-adventure" aria-label="Rosvile Adventure — click to see details">
+          <div class="thumb"><span>RPG</span><img src="project-assets/portrait/rosvile-adventure/portrait.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="peek" aria-hidden="true"><b>CLICK FOR DETAILS ▶▶</b></div></div>
+          <h3>Rosvile Adventure</h3>
+        </a>
+        <a class="card sk-card pcard reveal" style="--c: var(--sk-violet)" href="project.html#rpg-systems-demo" aria-label="RPG Systems Demo — click to see details">
+          <div class="thumb"><span>SYSTEMS</span><img src="project-assets/portrait/rpg-systems-demo/portrait.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="peek" aria-hidden="true"><b>CLICK FOR DETAILS ▶▶</b></div></div>
+          <h3>RPG Systems Demo</h3>
+        </a>
+        <a class="card sk-card pcard reveal" style="--c: var(--sk-cyan)" href="project.html#lip-sync-ai-companion" aria-label="Lip Sync AI Companion — click to see details">
+          <div class="thumb"><span>AI</span><img src="project-assets/portrait/lip-sync-ai-companion/portrait.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="peek" aria-hidden="true"><b>CLICK FOR DETAILS ▶▶</b></div></div>
           <h3>Lip Sync AI Companion</h3>
-          <p class="meta">04/2025 – 08/2025 · Solo</p>
-          <p>An AI companion: a FastAPI backend generates speech (TTS) and visemes, and Unity shows near real-time lip-sync with only 0.5–1.5s delay.</p>
-          <div class="chips"><i>Python</i><i>FastAPI</i><i>PyTorch</i><i>Unity</i><i>TTS</i></div>
-        </article>
-        <article class="card sk-card reveal" style="--c: var(--sk-cyan)">
-          <div class="thumb"><span>CHATBOT</span></div>
-          <h3>User Driven Chatbot</h3>
-          <p class="meta">02/2025 – 04/2025 · Solo</p>
-          <p>A backend for a chatbot that answers only from user-provided data in 2–5s. Uses Gemini APIs, a fine-tuned GPT-2, and a custom Siamese Network + BERT model with LoRA, RAG and FAISS.</p>
-          <div class="chips"><i>Python</i><i>FastAPI</i><i>PyTorch</i><i>Transformers</i><i>MySQL</i></div>
-        </article>
-        <article class="card sk-card reveal" style="--c: var(--sk-pink)">
-          <div class="thumb"><span>TOOLS</span></div>
-          <h3>Accountant Application</h3>
-          <p class="meta">06/2022 – 08/2022 · Solo</p>
-          <p>A Windows accounting app built for my father's company. I handled both UX/UI design in Figma and development.</p>
-          <div class="chips"><i>.NET WPF</i><i>MVVM</i><i>SQL Server</i><i>Figma</i></div>
-        </article>
+        </a>
+      </div>
+
+      <h3 class="sub reveal">Thesis projects</h3>
+      <div class="grid projects">
+        <a class="card sk-card pcard reveal" style="--c: var(--sk-pink)" href="project.html#nebula-disorientation" aria-label="Nebula Disorientation — click to see details">
+          <div class="thumb"><span>ROGUELIKE</span><img src="project-assets/portrait/nebula-disorientation/portrait.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="peek" aria-hidden="true"><b>CLICK FOR DETAILS ▶▶</b></div></div>
+          <h3>Nebula Disorientation</h3>
+        </a>
+        <a class="card sk-card pcard reveal" style="--c: var(--sk-cyan)" href="project.html#transfer-rl-html-css" aria-label="Transfer — RL for HTML/CSS — click to see details">
+          <div class="thumb"><span>RESEARCH</span><img src="project-assets/portrait/transfer-rl-html-css/portrait.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="peek" aria-hidden="true"><b>CLICK FOR DETAILS ▶▶</b></div></div>
+          <h3>Transfer — RL for HTML/CSS</h3>
+        </a>
       </div>
     </section>
 
@@ -141,57 +148,31 @@
       <h2 class="heading reveal"><span>03</span> Experience</h2>
       <div class="jobs">
         <article class="job sk-card reveal">
+          <h3>Game Developer</h3>
+          <p class="meta">Rivrs · Nov 2025 – Current</p>
+          <ul>
+            <li>Building gameplay systems and performance optimization for games on Roblox.</li>
+            <li>Working with Lua (Luau) and Roblox Studio via Claude MCP.</li>
+          </ul>
+        </article>
+        <article class="job sk-card reveal">
           <h3>Fullstack Software Developer</h3>
-          <p class="meta">Pasona Tech Da Nang · 04/2024 – Present</p>
-          <p>Building websites and platforms for several Pasona Group projects across backend, frontend and cloud.</p>
+          <p class="meta">Pasona Tech Da Nang · Apr 2024 – Nov 2025</p>
+          <p>Building websites for several projects for Pasona Group.</p>
           <ul>
             <li><b>Backend:</b> PHP Laravel, Python Flask/FastAPI, Node.js/Nest.js, .NET Xamarin · MySQL, SQLite, Prisma</li>
             <li><b>Frontend:</b> HTML/CSS, ReactJS/NextJS, .NET MAUI</li>
-            <li><b>Cloud:</b> AWS Lambda, Step Functions, S3 and more</li>
+            <li><b>Cloud:</b> AWS Lambda, Step Functions, S3 and many other AWS services</li>
           </ul>
         </article>
         <article class="job sk-card reveal">
           <h3>Fullstack Web Developer</h3>
-          <p class="meta">FPT Software Da Nang · 09/2022 – 03/2023</p>
-          <p>Built websites for an associated Korean company.</p>
+          <p class="meta">FPT Software Da Nang · Sep 2022 – Mar 2023</p>
+          <p>Building websites for an associated Korean company.</p>
           <ul>
             <li><b>Backend:</b> Java Spring Boot, iBatis · SQL Server, MySQL, MariaDB, Oracle</li>
             <li><b>Frontend:</b> HTML5, CSS3, jQuery</li>
           </ul>
-        </article>
-      </div>
-
-      <h3 class="sub reveal">Company projects</h3>
-      <div class="grid small">
-        <article class="card sk-card reveal" style="--c: var(--sk-cyan)">
-          <h3>Awaji CDP</h3>
-          <p class="meta">Pasona · 06/2024 – 10/2024 · team of 7</p>
-          <p>Customer Data Platform moving data from many API servers into one AWS server in Awaji Island, Japan, using an ETL process. As core developer I designed the code infrastructure, gave best-practice solutions and guided teammates.</p>
-          <div class="chips"><i>Python</i><i>Lambda</i><i>Step Functions</i><i>S3</i></div>
-        </article>
-        <article class="card sk-card reveal" style="--c: var(--sk-yellow)">
-          <h3>Zero Project</h3>
-          <p class="meta">Pasona · 12/2024 – 05/2025 · team of 8</p>
-          <p>A template for creating websites with NextJS and Nest.js. As Lead Developer and Scrum Master I designed the infrastructure and patterns, reviewed code and hosted sprint meetings.</p>
-          <div class="chips"><i>NextJS</i><i>Nest.js</i><i>Lead</i></div>
-        </article>
-        <article class="card sk-card reveal" style="--c: var(--sk-violet)">
-          <h3>Asean HR Solution</h3>
-          <p class="meta">Pasona · 06/2024 – 08/2024 · team of 4</p>
-          <p>Multi-platform app that processes PDF and Excel files, crawls travel-site data and detects errors. I built the code infrastructure, DB connection/migrations and the crawler.</p>
-          <div class="chips"><i>Python</i><i>Flask</i><i>Selenium</i></div>
-        </article>
-        <article class="card sk-card reveal" style="--c: var(--sk-pink)">
-          <h3>Okaeri Job Website</h3>
-          <p class="meta">Pasona · 08/2024 – 11/2024 · team of 7</p>
-          <p>Job-application management website. I maintained it and implemented new features on request.</p>
-          <div class="chips"><i>PHP Laravel</i><i>jQuery</i><i>MySQL</i></div>
-        </article>
-        <article class="card sk-card reveal" style="--c: var(--sk-cyan)">
-          <h3>Sport Facility Management</h3>
-          <p class="meta">FPT Software · 11/2022 – 02/2023 · team of 7</p>
-          <p>Website for managing sport facilities, integrated with an existing Korean system. I worked as a fullstack developer in an MVC model.</p>
-          <div class="chips"><i>Java Spring Boot</i><i>Tibero</i></div>
         </article>
       </div>
     </section>
@@ -201,30 +182,28 @@
       <h2 class="heading"><span>04</span> Skills</h2>
       <div class="skills">
         <span class="sk-btn chip">Unity</span>
+        <span class="sk-btn chip">Roblox</span>
+        <span class="sk-btn chip">Lua</span>
+        <span class="sk-btn chip">Claude</span>
+        <span class="sk-btn chip">Python</span>
+        <span class="sk-btn chip">SQL</span>
         <span class="sk-btn chip">C#</span>
         <span class="sk-btn chip">.NET</span>
-        <span class="sk-btn chip">Python</span>
-        <span class="sk-btn chip">Java</span>
+        <span class="sk-btn chip">Git</span>
         <span class="sk-btn chip">C++</span>
-        <span class="sk-btn chip">PHP</span>
-        <span class="sk-btn chip">SQL</span>
         <span class="sk-btn chip">Game Development</span>
         <span class="sk-btn chip">AI / Machine Learning</span>
         <span class="sk-btn chip">Algorithms</span>
-        <span class="sk-btn chip">Mathematics</span>
         <span class="sk-btn chip">HTML/CSS</span>
         <span class="sk-btn chip">JavaScript</span>
         <span class="sk-btn chip">ReactJS / NextJS</span>
         <span class="sk-btn chip">React Native</span>
-        <span class="sk-btn chip">Node.js / Nest.js</span>
-        <span class="sk-btn chip">FastAPI / Flask / Django</span>
-        <span class="sk-btn chip">AWS</span>
         <span class="sk-btn chip">Docker</span>
         <span class="sk-btn chip">CI/CD</span>
-        <span class="sk-btn chip">Git</span>
+        <span class="sk-btn chip">AWS</span>
+        <span class="sk-btn chip">Node.js / Nest.js</span>
+        <span class="sk-btn chip">Mathematics</span>
         <span class="sk-btn chip">Photon</span>
-        <span class="sk-btn chip">MySQL / SQL Server / SQLite</span>
-        <span class="sk-btn chip">Prisma / Firebase</span>
       </div>
       <p class="sub">Soft skills</p>
       <div class="skills soft">
@@ -242,43 +221,22 @@
       </div>
     </section>
 
-    <!-- EDUCATION & ACHIEVEMENTS -->
+    <!-- EDUCATION -->
     <section id="education" class="panel">
       <h2 class="heading reveal"><span>05</span> Education</h2>
-      <div class="two-col">
-        <div class="stack">
-          <article class="job sk-card reveal">
-            <h3>Master of Software Engineering in AI</h3>
-            <p class="meta">FPT School of Business and Technology · 08/2024 – Present · GPA 9.1 (current)</p>
-          </article>
-          <article class="job sk-card reveal">
-            <h3>Bachelor of Software Engineering</h3>
-            <p class="meta">FPT University Da Nang · 08/2020 – 01/2024 · GPA 8.1/10 (3.25/4.0)</p>
-          </article>
-          <article class="job sk-card reveal">
-            <h3>High School — Mathematics</h3>
-            <p class="meta">Quoc Hoc - Hue High School for the Gifted · 08/2017 – 05/2020</p>
-          </article>
-          <article class="job sk-card reveal">
-            <h3>IELTS 6.5</h3>
-            <p class="meta">12/2019 – 12/2021</p>
-          </article>
-        </div>
-        <div class="job sk-card reveal">
-          <h3>Achievements</h3>
-          <ul class="trophies">
-            <li>1st Prize, Hue Province's Mathematics Contest (2015)</li>
-            <li>1st (2015) and 2nd Prize (2016), Hue Province's Mathematics on Casio Calculator Contest</li>
-            <li>1st Place in Mathematics, Quoc Hoc - Hue High School entry test (09/2017)</li>
-            <li>100% scholarship from FPT University via Logical Math and Social Essay test (06/2020)</li>
-          </ul>
-          <h3 class="sub">Interests</h3>
-          <div class="skills">
-            <span class="sk-btn chip">Mathematics</span>
-            <span class="sk-btn chip">Playing Games</span>
-            <span class="sk-btn chip">Developing Games</span>
-          </div>
-        </div>
+      <div class="stack">
+        <article class="job sk-card reveal">
+          <h3>Master of Software Engineering in AI</h3>
+          <p class="meta">FPT School of Business and Technology · Aug 2024 – Current · GPA 9.1</p>
+        </article>
+        <article class="job sk-card reveal">
+          <h3>Bachelor of Software Engineering</h3>
+          <p class="meta">FPT University Da Nang · Aug 2020 – Jan 2024 · GPA 8.1/10 (3.25/4.0)</p>
+        </article>
+        <article class="job sk-card reveal">
+          <h3>High School — Mathematics</h3>
+          <p class="meta">Quoc Hoc - Hue Highschool for the Gifted · Aug 2017 – May 2020</p>
+        </article>
       </div>
     </section>
 

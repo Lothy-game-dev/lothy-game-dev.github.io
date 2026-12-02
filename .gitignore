@@ -8,3 +8,4 @@ node_modules
 
 # career-ops is a separate local clone holding personal CV/job data: never commit or deploy it
 career-ops/
+.env*

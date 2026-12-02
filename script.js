@@ -14,14 +14,17 @@
     }
   } catch (_) { /* analytics must never break the page */ }
 
-  // Scroll progress bar
-  const scrollBar = document.querySelector('.progress sakuga-progress');
+  // Scroll progress bar (plain CSS, no effects)
+  const scrollBar = document.querySelector('.progress');
   const onScroll = () => {
-    if (!scrollBar || typeof scrollBar.set !== 'function') return;
+    if (!scrollBar) return;
     const h = document.documentElement.scrollHeight - innerHeight;
-    scrollBar.set(h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0);
+    const v = h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0;
+    scrollBar.style.setProperty('--v', v);
+    scrollBar.setAttribute('aria-valuenow', Math.round(v * 100));
   };
   addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // Intro loader: a real <sakuga-progress> filled by actual readiness (fonts + window load), with a minimum show time
   const intro = document.getElementById('intro');
