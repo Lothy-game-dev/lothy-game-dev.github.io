@@ -41,6 +41,43 @@
     td.ref { white-space: normal; word-break: break-all; opacity: .75; font-size: .85rem; }
     .pill { display: inline-block; font-weight: 900; border: 2px solid #000; border-radius: 99px; padding: .05em .8em; background: var(--sk-yellow); }
     .empty { padding: 28px; text-align: center; font-weight: 700; }
+    .tabs { display: flex; gap: 14px; margin-bottom: 28px; }
+    .tabs .sk-btn[aria-selected="true"] { background: var(--sk-pink); color: #fff; text-shadow: 2px 2px 0 #000; transform: rotate(-1.5deg) scale(1.05); }
+    .badge { display: inline-block; min-width: 1.6em; padding: 0 .4em; margin-left: .3em; background: #000; color: var(--sk-yellow); border-radius: 99px; font: 1rem Bangers, sans-serif; text-align: center; text-shadow: none; }
+    .cards b.small { font-size: 1.1rem; line-height: 1.5; }
+    .note { padding: 20px 24px; font-weight: 700; }
+    .scanbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .jstatus { font-weight: 900; }
+    .jstatus.busy::after { content: ""; display: inline-block; width: .9em; height: .9em; margin-left: .5em; vertical-align: -.1em; border: 3px solid #fff; border-right-color: var(--sk-pink); border-radius: 50%; animation: spin .8s linear infinite; }
+    .pct { display: inline-block; min-width: 3.6em; text-align: center; font: 900 .95rem "Zen Maru Gothic", sans-serif; border: 2px solid #000; border-radius: 99px; padding: .05em .6em; background: var(--sk-yellow); }
+    .pct.hi { background: var(--sk-cyan); }
+    .pct.lo { background: #e9e4f5; }
+    td.jtitle { white-space: normal; min-width: 220px; font-weight: 700; }
+    td.jtitle a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    td.jtitle a:hover { color: var(--sk-pink); }
+    td.co { white-space: normal; min-width: 140px; }
+    td.sk { white-space: normal; font-size: .8rem; opacity: .8; }
+    .jerrors { list-style: none; margin-top: 18px; display: grid; gap: 6px; font-size: .85rem; font-weight: 700; color: #ffd0d8; }
+    .jerrors li::before { content: "⚠ "; }
+    /* Jobs tab: compact text */
+    #tabJobs table { font-size: .8rem; }
+    #tabJobs th { font-size: .95rem; padding: .4em .7em; }
+    #tabJobs td { padding: .4em .7em; }
+    #tabJobs td.jtitle { font-family: "Zen Maru Gothic", sans-serif; font-size: .82rem; font-weight: 700; line-height: 1.35; min-width: 200px; text-shadow: none; margin: 0; }
+    #tabJobs td.co { font-size: .78rem; }
+    #tabJobs td.sk { font-size: .7rem; }
+    #tabJobs tr.grp td { background: var(--sk-yellow); font: 1.05rem Bangers, sans-serif; letter-spacing: .08em; padding: .3em .8em; border-bottom: 3px solid #000; }
+    #tabJobs .pct { font-size: .75rem; min-width: 3em; padding: 0 .5em; }
+    #tabJobs .cards { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; }
+    #tabJobs .cards b { font-size: 1.7rem; }
+    #tabJobs .cards b.small { font-size: .9rem; }
+    #tabJobs .cards span { font-size: .75rem; }
+    #tabJobs h2.sub { font-size: 1.05rem; }
+    #tabJobs h2.sub small { font-size: .7rem; }
+    #tabJobs .skills { gap: 8px; }
+    #tabJobs .skills .chip { font-size: .72rem; padding: .2em .7em; box-shadow: 2px 2px 0 #000; }
+    #tabJobs .jstatus { font-size: .85rem; }
+    #tabJobs .jerrors { font-size: .75rem; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -61,6 +98,12 @@
           <button class="sk-btn small" id="logout" type="button">Log out</button>
         </div>
       </div>
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button class="sk-btn" id="tabBtnVisits" role="tab" aria-selected="true" aria-controls="tabVisits" type="button">Visits</button>
+        <button class="sk-btn" id="tabBtnJobs" role="tab" aria-selected="false" aria-controls="tabJobs" type="button">Jobs <span id="jobsBadge" class="badge" hidden></span></button>
+      </div>
+
+      <div id="tabVisits" role="tabpanel">
       <div class="cards">
         <div class="sk-card"><b id="cTotal">0</b><span>Total visits</span></div>
         <div class="sk-card"><b id="cToday">0</b><span>Today (GMT+7)</span></div>
@@ -76,6 +119,34 @@
           <tbody id="rows"></tbody>
         </table>
         <p class="empty" id="empty" hidden>No visits yet.</p>
+      </div>
+      </div>
+
+      <div id="tabJobs" role="tabpanel" hidden>
+        <p class="note sk-card" id="jOff" hidden></p>
+        <div id="jOn">
+          <div class="cards">
+            <div class="sk-card"><b id="jFound">–</b><span>Postings scanned</span></div>
+            <div class="sk-card"><b id="jNew">–</b><span>New this scan</span></div>
+            <div class="sk-card"><b id="jStrong">–</b><span>Strong matches (60%+)</span></div>
+            <div class="sk-card"><b id="jLast" class="small">–</b><span>Last scan (GMT+7)</span></div>
+          </div>
+          <div class="scanbar">
+            <p class="jstatus" id="jStatus" role="status">Waiting…</p>
+            <button class="sk-btn small" id="rescan" type="button">Scan now ↻</button>
+          </div>
+          <h2 class="sub">Skills read from your CV</h2>
+          <div class="skills" id="jSkills"></div>
+          <h2 class="sub">Matching postings <small>(match = title vs CV skills)</small></h2>
+          <div class="tbl sk-card">
+            <table>
+              <thead><tr><th>Match</th><th>Title</th><th>Company</th><th>Location</th><th>Matched skills</th></tr></thead>
+              <tbody id="jRows"></tbody>
+            </table>
+            <p class="empty" id="jEmpty" hidden>No postings yet. Run a scan.</p>
+          </div>
+          <ul class="jerrors" id="jErrors"></ul>
+        </div>
       </div>
     </section>
   </main>
